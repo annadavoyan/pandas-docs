@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>pandas.read_csv() — Documentation</title>
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --panel: #ffffff;
+      --text: #1a1a1a;
+      --muted: #5a5a5a;
+      --accent: #007acc;
+      --code-bg: #f3f3f3;
+      --border: #e6e6e6;
+      --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Dark theme tokens */
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --panel: #11141a;
+      --text: #e6e6e6;
+      --muted: #a8a8a8;
+      --accent: #6aa9ff;
+      --code-bg: #141821;
+      --border: #222733;
+    }
+
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    aside {
+      width: 260px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 2rem 1rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+    .brand h2 { font-size: 1.05rem; margin: 0; color: var(--muted); font-weight: 600; }
+
+    .toggle {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      border-radius: 999px;
+      padding: .4rem .75rem;
+      font-size: .9rem;
+      cursor: pointer;
+    }
+    .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    nav a {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+      padding: .4rem 0;
+      border-radius: 6px;
+    }
+    nav a:hover { color: var(--accent); }
+
+    main {
+      flex: 1;
+      padding: 2rem 3rem;
+      max-width: 960px;
+      line-height: 1.65;
+    }
+
+    h1 { font-size: 1.9rem; margin-bottom: .25rem; }
+    h2 {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: .35rem;
+      margin-top: 2rem;
+      font-size: 1.25rem;
+    }
+    h3 { margin-top: 1.25rem; font-size: 1.05rem; color: var(--muted); }
+
+    p { margin: .6rem 0 1rem; }
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: .95rem;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: .95rem;
+      margin: .75rem 0 1rem;
+    }
+
+    .param { margin-bottom: .9rem; }
+    .param strong { color: var(--accent); }
+
+    ul { padding-left: 1.1rem; }
+    li { margin: .4rem 0; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      aside { display: none; }
+      main { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <h2>Contents</h2>
+      <button class="toggle" id="themeToggle" aria-label="Toggle dark mode">Auto</button>
+    </div>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#syntax">Syntax</a>
+      <a href="#parameters">Parameters</a>
+      <a href="#returns">Returns</a>
+      <a href="#examples">Examples</a>
+      <a href="#seealso">See also</a>
+      <a href="#inpractice">In Practice</a>
+    </nav>
+  </aside>
+
+  <main>
+    <h1><code>pandas.read_csv()</code></h1>
+
+    <h2 id="overview">Overview</h2>
+    <p>Reads data from a CSV (comma-separated values) file into a Pandas DataFrame.</p>
+    <p>Apply this technique to import tabular datasets for analysis, transformation, or visualization.</p>
+    <p>This function can support almost any text-based input format since it allows for the use of any kind of delimiter, encoding, and data-type option.</p>
+
+    <h2 id="syntax">Syntax</h2>
+    <pre><code>pandas.read_csv(filepath_or_buffer,
+                sep=',', 
+                header='infer', 
+                names=None,
+                index_col=None,
+                usecols=None,
+                dtype=None,
+                encoding=None,
+                nrows=None, 
+                skiprows=None,
+                na_values=None, 
+                chunksize=None)</code></pre>
+
+    <h2 id="parameters">Parameters</h2>
+    <div class="param"><strong>filepath_or_buffer</strong> — where your file actually is. It can be a local path, a URL, or even a compressed file like <code>.zip</code> or <code>.gz</code>.</div>
+    <div class="param"><strong>sep</strong> — the symbol that separates your values. By default it’s a comma <code>,</code>, but for TSV files use <code>\t</code>.</div>
+    <div class="param"><strong>header</strong> — which row should be used as the column names. Usually it’s the first row, but you can change it or even set it to <code>None</code> if your file doesn’t have headers.</div>
+    <div class="param"><strong>names</strong> — if there’s no header in your file, you can give your own column names here.</div>
+    <div class="param"><strong>index_col</strong> — choose a column (or a few) to use as the DataFrame index.</div>
+    <div class="param"><strong>usecols</strong> — if you don’t need all the columns, list just the ones you want to read. It’ll be faster and lighter.</div>
+    <div class="param"><strong>dtype</strong> — set the data type for one or more columns. For example, force something to be a string even if it looks like a number.</div>
+    <div class="param"><strong>encoding</strong> — the file’s character encoding, like <code>"utf-8"</code> or <code>"latin1"</code>. If you see weird symbols in text, this is the one to check.</div>
+    <div class="param"><strong>nrows</strong> — read only as many rows as you say.</div>
+    <div class="param"><strong>skiprows</strong> — skip a few lines at the start of the file. You can pass a number or even a list of row numbers.</div>
+    <div class="param"><strong>na_values</strong> — words or symbols that should count as empty cells. For example, if your file uses <code>"N/A"</code> or <code>"missing"</code> meaning “no data,” you can list them here so Pandas replaces them with <code>NaN</code>.</div>
+    <div class="param"><strong>chunksize</strong> — read the file in pieces instead of all at once.</div>
+
+    <h2 id="returns">Returns</h2>
+    <p><strong>DataFrame</strong> — A Pandas DataFrame containing the parsed data.</p>
+
+    <h2 id="examples">Examples</h2>
+
+    <h3>Basic Usage</h3>
+    <pre><code>import pandas as pd
+df = pd.read_csv("sales.csv")
+print(df.head())</code></pre>
+    <p>Loads the contents of <code>sales.csv</code> into a DataFrame and prints the first five rows.</p>
+
+    <h3>Selective Import</h3>
+    <pre><code>df = pd.read_csv(
+    "sales.csv",
+    usecols=["Date", "Revenue"],
+    index_col="Date",
+    parse_dates=True
+)</code></pre>
+    <p>Reads only selected columns and parses the “Date” column as a datetime index.</p>
+
+    <h3>Handling Encodings and Missing Values</h3>
+    <pre><code>df = pd.read_csv(
+    "data.csv",
+    encoding="utf-8",
+    na_values=["N/A", "missing", "--"]
+)</code></pre>
+    <p>Ensures correct text decoding and replaces listed tokens with <code>NaN</code>.</p>
+
+    <h2 id="seealso">See also</h2>
+    <ul>
+        <li><a href="dataframe-to_csv.html">DataFrame.to_csv()</a> — write DataFrame to CSV</li>
+        <li><a href="pandas-read_excel.html">pandas.read_excel()</a> — read Excel files</li>
+        <li><a href="pandas-read_json.html">pandas.read_json()</a> — read JSON files</li>
+    </ul>
+
+
+    <h2 id="inpractice">In Practice</h2>
+    <p>The function <code>read_csv()</code> is a good entry point for almost any tabular dataset, whether it's an analytics log, financial record, or anything in between. This one call passes raw data over into structured insights, and is one of the most used methods in Pandas workflows.</p>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+
+      // 1) resolve initial theme: saved choice > system preference > light
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initial = saved || (prefersDark ? 'dark' : 'light');
+
+      apply(initial);
+
+      // 2) toggle handler
+      btn.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        apply(next);
+        localStorage.setItem('theme', next);
+      });
+
+      // 3) helper to set theme + button label
+      function apply(mode) {
+        root.setAttribute('data-theme', mode);
+        btn.textContent = mode === 'dark' ? 'Dark' : 'Light';
+      }
+
+      // optional: react to system changes when user chose "Auto" (not used here, keeping UX simple)
+    })();
+  </script>
+</body>
+</html>
